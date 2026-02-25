@@ -23,4 +23,4 @@ tasks:
 
     publish:
         cmds:
-            - docker run -e YARN_NPM_AUTH_TOKEN={{.NPM_TOKEN}} {{.NODE}} yarn npm publish --access public
+            - docker run -it -e YARN_NPM_AUTH_TOKEN={{.NPM_TOKEN}} {{.NODE}} yarn npm publish --access public
