@@ -1,0 +1,4 @@
+root = true
+
+[*.{yml,yaml,js,ts,json,scss,css}]
+indent_size = 4

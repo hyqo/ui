@@ -1,0 +1,26 @@
+version: "3"
+
+dotenv:
+    - .env
+
+vars:
+    NODE_IMAGE: node:24.4.0-alpine
+    NODE: --rm -v "$(pwd):/srv/app" -w /srv/app/package {{.NODE_IMAGE}}
+
+tasks:
+    dev:
+        interactive: true
+        cmds:
+            - docker run -it -p 127.0.0.1:5173:5173 {{.NODE}} yarn --cwd demo dev --host
+
+    shell:
+        cmds:
+            - docker run {{.NODE}} sh
+
+    yarn:
+        cmds:
+            - docker run {{.NODE}} yarn {{.CLI_ARGS}}
+
+    publish:
+        cmds:
+            - docker run -e YARN_NPM_AUTH_TOKEN={{.NPM_TOKEN}} {{.NODE}} yarn npm publish --access public
